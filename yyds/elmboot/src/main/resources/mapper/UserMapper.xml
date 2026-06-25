@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yyds.elmboot.mapper.UserMapper">
+    <select id="getUserById" resultType="User">
+        SELECT * FROM user WHERE userId = #{userId} AND delTag = 1
+    </select>
+    <select id="getUserByIdByPass" resultType="User">
+        SELECT * FROM user WHERE userId = #{userId} AND password = #{password} AND delTag = 1
+    </select>
+    <insert id="saveUser">
+        INSERT INTO user (userId, password, userName, userSex, userImg, delTag)
+        VALUES (#{userId}, #{password}, #{userName}, #{userSex}, #{userImg}, 1)
+    </insert>
+    <update id="updateUser">
+        UPDATE user
+        SET userName = #{userName},
+            password = #{password},
+            userSex  = #{userSex},
+            userImg  = #{userImg}
+        WHERE userId = #{userId}
+    </update>
+</mapper>
