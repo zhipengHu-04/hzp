@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yyds.elmboot.mapper.CartMapper">
+    <resultMap id="cartMap" type="Cart">
+        <id property="cartId" column="cartId"/>
+        <result property="foodId" column="foodId"/>
+        <result property="businessId" column="businessId"/>
+        <result property="userId" column="userId"/>
+        <result property="quantity" column="quantity"/>
+        <result property="foodPrice" column="foodPrice"/>
+        <result property="foodName" column="foodName"/>
+        <result property="foodImg" column="foodImg"/>
+        <result property="businessName" column="businessName"/>
+    </resultMap>
+
+    <select id="listCart" resultMap="cartMap">
+        SELECT * FROM cart WHERE userId = #{userId}
+    </select>
+
+    <select id="listCartByBusinessId" resultMap="cartMap">
+        SELECT * FROM cart WHERE userId = #{userId} AND businessId = #{businessId}
+    </select>
+
+    <insert id="saveCart" useGeneratedKeys="true" keyProperty="cartId">
+        INSERT INTO cart (foodId, businessId, userId, quantity, foodName, foodPrice, foodImg, businessName)
+        VALUES (#{foodId}, #{businessId}, #{userId}, #{quantity}, #{foodName}, #{foodPrice}, #{foodImg}, #{businessName})
+    </insert>
+
+    <update id="updateCart">
+        UPDATE cart SET quantity = #{quantity} WHERE cartId = #{cartId}
+    </update>
+
+    <delete id="removeCart">
+        DELETE FROM cart WHERE cartId = #{cartId}
+    </delete>
+
+    <delete id="removeCartByUserId">
+        DELETE FROM cart WHERE userId = #{userId}
+    </delete>
+
+    <select id="getCartById" resultMap="cartMap">
+        SELECT * FROM cart WHERE cartId = #{cartId}
+    </select>
+</mapper>
