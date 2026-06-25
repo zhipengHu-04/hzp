@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yyds.elmboot.mapper.OrdersMapper">
+    <insert id="createOrders" useGeneratedKeys="true" keyProperty="orderId">
+        INSERT INTO orders (userId, businessId, orderDate, orderTotal, daId, orderState)
+        VALUES (#{userId}, #{businessId}, #{orderDate}, #{orderTotal}, #{daId}, #{orderState})
+    </insert>
+    <select id="getOrdersById" resultType="Orders">
+        SELECT * FROM orders WHERE orderId = #{orderId}
+    </select>
+    <select id="listOrdersByUserId" resultType="Orders">
+        SELECT * FROM orders WHERE userId = #{userId} ORDER BY orderDate DESC
+    </select>
+    <update id="updateOrderState">
+        UPDATE orders SET orderState = #{orderState} WHERE orderId = #{orderId}
+    </update>
+</mapper>
