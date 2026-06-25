@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yyds.elmboot.mapper.BusinessMapper">
+    <select id="listBusinessByOrderTypeId" resultType="Business">
+        SELECT * FROM business
+        WHERE orderTypeId = #{orderTypeId} AND delTag = 1
+    </select>
+    <select id="getBusinessById" resultType="Business">
+        SELECT * FROM business WHERE businessId = #{businessId} AND delTag = 1
+    </select>
+</mapper>

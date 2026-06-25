@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yyds.elmboot.mapper.DeliveryAddressMapper">
+    <select id="listDeliveryAddressByUserId" resultType="DeliveryAddress">
+        SELECT * FROM deliveryaddress WHERE userId = #{userId}
+    </select>
+    <select id="getDeliveryAddressById" resultType="DeliveryAddress">
+        SELECT * FROM deliveryaddress WHERE daId = #{daId}
+    </select>
+    <insert id="saveDeliveryAddress" useGeneratedKeys="true" keyProperty="daId">
+        INSERT INTO deliveryaddress (contactName, contactSex, contactTel, address, userId)
+        VALUES (#{contactName}, #{contactSex}, #{contactTel}, #{address}, #{userId})
+    </insert>
+    <update id="updateDeliveryAddress">
+        UPDATE deliveryaddress
+        SET contactName = #{contactName}, contactSex = #{contactSex},
+            contactTel = #{contactTel}, address = #{address}
+        WHERE daId = #{daId}
+    </update>
+    <delete id="removeDeliveryAddress">
+        DELETE FROM deliveryaddress WHERE daId = #{daId}
+    </delete>
+</mapper>
